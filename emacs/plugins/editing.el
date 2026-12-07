@@ -10,6 +10,8 @@
 (use-package apheleia
   :ensure t
   :config
+  (setf (alist-get 'rustfmt apheleia-formatters)
+        '("rustfmt" "--edition" "2024" "--quiet" "--emit" "stdout"))
   (apheleia-global-mode 1))
 
 (use-package surround

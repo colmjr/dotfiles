@@ -21,7 +21,7 @@
 	"minimap": {
 		"show": "never",
 	},
-	"helix_mode": false,
+	"helix_mode": true,
 	"lsp_document_colors": "inlay",
 	"inlay_hints": {
 		"show_background": false,
@@ -109,7 +109,7 @@
 		"default_mode": "normal",
 	},
 	"relative_line_numbers": "enabled",
-	"vim_mode": true,
+	"vim_mode": false,
 	"icon_theme": {
 		"mode": "dark",
 		"light": "Zed (Default)",
@@ -169,7 +169,7 @@
 	"theme": {
 		"mode": "system",
 		"light": "Gruvbox Light Hard",
-		"dark": "Ayu Dark",
+		"dark": "Nord Dark",
 	},
 	"cursor_blink": false,
 	"buffer_font_features": {

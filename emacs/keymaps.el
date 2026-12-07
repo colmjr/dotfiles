@@ -2,26 +2,6 @@
 
 ;;; Code:
 
-(defvar-keymap my/window-map
-  :doc "Window commands for SPC w and C-c SPC w."
-  "h" #'windmove-left
-  "j" #'windmove-down
-  "k" #'windmove-up
-  "l" #'windmove-right
-  "v" #'my/vsplit-focus
-  "s" #'my/hsplit-focus
-  "w" #'other-window
-  "C-w" #'other-window
-  "W" (lambda () (interactive) (other-window -1))
-  "c" #'delete-window
-  "q" #'delete-window
-  "o" #'delete-other-windows
-  "=" #'balance-windows
-  "+" #'enlarge-window
-  "-" #'shrink-window
-  ">" #'enlarge-window-horizontally
-  "<" #'shrink-window-horizontally)
-
 (global-set-key (kbd "C-w") #'kill-region)
 (global-set-key (kbd "C-x g") #'magit-status)
 (global-set-key (kbd "C-s") #'consult-line)
@@ -29,8 +9,9 @@
 (global-set-key (kbd "s-t") #'tab-new)
 (global-set-key (kbd "C-c a") #'org-agenda)
 (global-set-key (kbd "C-c c") #'org-capture)
-(global-set-key (kbd "C-c t") #'ghostel-project)
-(global-set-key (kbd "C-c b") #'xwidget-webkit-browse-url)
+(global-set-key (kbd "C-c o t") #'my/ghostel-split)
+(global-set-key (kbd "C-c o b") #'xwidget-webkit-browse-url)
+(global-set-key (kbd "C-c o i") #'erc-tls)
 (global-set-key (kbd "C-.") #'embark-act)
 (global-set-key (kbd "C-;") #'embark-dwim)
 (global-set-key (kbd "C-h B") #'embark-bindings)
@@ -55,7 +36,6 @@
   (meow-normal-define-key '("C-w" . nil))
   (meow-motion-define-key '("C-w" . nil))
   (meow-define-keys 'insert '("C-w" . nil))
-  (define-key my/leader-map (kbd "w") my/window-map)
   (meow-leader-define-key
    '("p" . projectile-command-map)
    '("s g" . consult-ripgrep)

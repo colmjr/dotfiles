@@ -68,6 +68,41 @@
   (lsp-ui-doc-border "#665c54")
   (lsp-ui-sideline-enable nil))
 
+(use-package dap-mode
+  :ensure t
+  :config
+  (require 'dap-cpptools)
+  ;; Reuse VS Code's macOS adapter instead of the obsolete setup download.
+  (when (eq system-type 'darwin)
+    (let* ((adapters
+            (file-expand-wildcards
+             (expand-file-name
+              "~/.vscode/extensions/ms-vscode.cpptools-*/debugAdapters/bin/OpenDebugAD7")))
+           (adapter (car (sort adapters #'file-newer-than-file-p))))
+      (when adapter
+        (setq dap-cpptools-debug-program (list adapter)
+              lsp-rust-analyzer-debug-lens-extra-dap-args
+              (list :MIMode "lldb"
+                    :miDebuggerPath
+                    (expand-file-name "../lldb-mi/bin/lldb-mi"
+                                      (file-name-directory adapter))
+                    :stopAtEntry t
+                    :externalConsole :json-false))
+        ;; Direct LLDB launches do not run rust-lldb's formatter setup.
+        (when (executable-find "rustc")
+          (let* ((sysroot (car (process-lines "rustc" "--print" "sysroot")))
+                 (printers (expand-file-name "lib/rustlib/etc/lldb_lookup.py"
+                                             sysroot)))
+            (when (file-exists-p printers)
+              (setq lsp-rust-analyzer-debug-lens-extra-dap-args
+                    (plist-put lsp-rust-analyzer-debug-lens-extra-dap-args
+                               :setupCommands
+                               (vector
+                                (list :text (format "command script import %S" printers)
+                                      :description "Load Rust variable formatters"
+                                      :ignoreFailures :json-false))))))))))
+  (dap-auto-configure-mode 1))
+
 (use-package gleam-ts-mode
   :ensure t
   :mode "\\.gleam\\'")

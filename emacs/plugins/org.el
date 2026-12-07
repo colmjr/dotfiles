@@ -12,22 +12,26 @@
   (org-hide-emphasis-markers t)
   :config
   (setq org-capture-templates
-	'(("n" "Notes" entry
-	   (file "~/org/notes.org")
-	   "* %?\nCaptured: %u")
+		'(("n" "Notes" entry
+		   (file "~/org/notes.org")
+		   "* %?\nCaptured: %u")
 
-	  ("t" "Tasks" entry
-	   (file "~/org/todo.org")
-	   "* TODO %?\nCaptured: %u")
+		  ("h" "Homework" entry
+		   (file "~/org/calendar.org")
+		   ("* [%^{Description}]\n[[Canvas link][%c]]"))
 
-	  ("r" "Refile" entry
-	   (file "~/org/refile.org")
-	   "* %? :refile:\nCaptured: %u")
+		  ("t" "Tasks" entry
+		   (file "~/org/todo.org")
+		   "* TODO %?\nCaptured: %u")
 
-	  ;; %x problems for some reason
-	  ("l" "Links" entry
-	   (file "~/org/links.org")
-	   "* [[%(or (gui-get-selection 'CLIPBOARD 'STRING) \"\")][%^{Description}]] :%^{Tag|blog|article|tutorial|reddit|video|problem}:\nSaved: %u"))))
+		  ("r" "Refile" entry
+		   (file "~/org/refile.org")
+		   "* %? :refile:\nCaptured: %u")
+
+		  ;; %x problems for some reason
+		  ("l" "Links" entry
+		   (file "~/org/links.org")
+		   "* [[%c][%^{Description}]] :%^{Tag|blog|article|tutorial|reddit|video|problem}:\nSaved: %u"))))
 
 (use-package org-modern
   :ensure t

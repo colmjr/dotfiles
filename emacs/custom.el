@@ -8,7 +8,8 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("01a9797244146bbae39b18ef37e6f2ca5bebded90d9fe3a2f342a9e863aaa4fd"
+   '("5a4cdc4365122d1a17a7ad93b6e3370ffe95db87ed17a38a94713f6ffe0d8ceb"
+	 "01a9797244146bbae39b18ef37e6f2ca5bebded90d9fe3a2f342a9e863aaa4fd"
 	 "6bdac64e63054091f250439eede14920055c25391c139b8e3cf71cac9ead7d71"
 	 "8ca212d6ef076ad444f44bf6e57a9841930cbeb0c3f7d7525a21e20a57a3d7f6"
 	 "71ff2f817f051ea43c04d2d0f209c2445d06355243fe94d7e00007539fbc471b"
@@ -20,13 +21,14 @@
 	 default))
  '(package-selected-packages
    '(agent-shell apheleia ayu-theme cape clippy constant-theme consult
-				 consult-lsp corfu dashboard devdocs doom-modeline
-				 elfeed flycheck gleam-ts-mode gruvbox-theme
-				 haskell-mode helpful leuven-theme lsp-haskell
-				 lsp-pyright magit marginalia meow multiple-cursors
-				 nano-theme nerd-icons olivetti orderless pilish
-				 projectile rg rust-mode sly smudge surround
-				 treesit-auto vertico yasnippet zenburn-theme)))
+				 consult-lsp corfu dap-mode dashboard devdocs
+				 doom-modeline elfeed flycheck gleam-ts-mode
+				 gruvbox-theme haskell-mode helpful hl-todo
+				 leuven-theme lsp-haskell lsp-pyright magit marginalia
+				 meow modern-tab multiple-cursors nano-theme
+				 nord-theme olivetti orderless pilish projectile rg
+				 rust-mode sly smudge surround treesit-auto
+				 ultra-scroll vertico yasnippet zenburn-theme)))
 
 ;;; custom.el ends here
 (custom-set-faces

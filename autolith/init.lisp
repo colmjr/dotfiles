@@ -2,7 +2,7 @@
   (declare (ignore request))
   (let ((path (merge-pathnames ".config/autolith/instructions.md"
 							   (user-homedir-pathname))))
-	(when (probe-find path)
+	(when (probe-file path)
 	  (make-context-contribution
 	   :identifier "personal-instructions"
-	   :instruction ("uiop:read-file-string path")))))
+	   :instruction (uiop:read-file-string path)))))

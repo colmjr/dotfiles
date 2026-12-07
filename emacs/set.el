@@ -39,11 +39,15 @@
 
 (setq display-line-numbers-type 'relative)
 
-(setq mode-line-percent-position nil)
+(setq mode-line-percent-position t)
 
 (line-number-mode 1)
 
-(column-number-mode -1)
+(column-number-mode 1)
+
+(winner-mode 1)
+
+(windmove-default-keybindings)
 
 (blink-cursor-mode -1)
 
@@ -55,11 +59,31 @@
 
 (tool-bar-mode -1)
 
-(setq backup-directory-alist
-      `(("." . ,(locate-user-emacs-file "backups/"))))
+;; Auto-save.
+(setq auto-save-default t
+      auto-save-interval 300
+      auto-save-timeout 20)
 
-(setq version-control t
+;; Keep recovery files out of source directories and config searches.
+(setq backup-directory-alist
+      '(("." . "~/.cache/emacs/backups/")))
+
+(setq auto-save-file-name-transforms
+      '((".*" "~/.cache/emacs/auto-save/" t)))
+
+(setq auto-save-list-file-prefix
+      "~/.cache/emacs/auto-save/.saves-")
+
+;; Keep only the two newest backups per file.
+(setq make-backup-files t
+      backup-by-copying t
+      version-control t
+      kept-new-versions 2
+      kept-old-versions 0
       delete-old-versions t)
+
+(make-directory "~/.cache/emacs/backups/" t)
+(make-directory "~/.cache/emacs/auto-save/" t)
 
 ;; prog mode line numbers
 (global-display-line-numbers-mode -1)

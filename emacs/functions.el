@@ -65,4 +65,10 @@
   (let ((tabs (cl-loop for tab in (tab-bar-tabs)
 					   for i from 1
 					   collect (format "[%d]: %s" i (alist-get 'name tab)))))))
+
+(defun my/ghostel-split ()
+  "Splits horizontally ghostel."
+  (interactive)
+  (my/hsplit-focus)
+  (ghostel-project))
 ;;; functions.el ends here

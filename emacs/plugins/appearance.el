@@ -2,13 +2,22 @@
 
 ;;; Code:
 
-(load-theme 'gruvbox-dark-hard t)
+(load-theme 'nord t)
 
 (use-package dired
   :ensure nil
   :custom
   (insert-directory-program "/opt/homebrew/bin/gls")
   (dired-use-ls-dired t))
+
+(use-package dired-x
+  :ensure nil
+  :after dired
+  :hook (dired-mode . dired-omit-mode)
+  :custom
+  ;; Hide recovery files only, not ordinary dotfiles or compiled files.
+  (dired-omit-files "\\`\\(?:#.*#\\|\\.#.*\\)\\'")
+  (dired-omit-extensions '("~")))
 
 (use-package tab-bar
   :ensure nil
@@ -44,11 +53,18 @@
      ".." "..." "..="))
   (global-ligature-mode 1))
 
-(use-package nerd-icons
-  :ensure t)
-
 (setq mode-line-collapse-minor-modes t
-      mode-line-collapse-minor-modes-to "")
+	  mode-line-collapse-minor-modes-to "")
+
+(use-package hl-todo
+  :ensure t
+  :config
+  (global-hl-todo-mode 1))
+
+(use-package ultra-scroll
+  :ensure t
+  :config
+  (ultra-scroll-mode 1))
 
 ;; (use-package keycast
 ;;   :ensure t
